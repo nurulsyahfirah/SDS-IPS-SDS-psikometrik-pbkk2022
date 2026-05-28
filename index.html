@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pentaksiran Psikometrik PBKK2022 - IPG Kampus Kent</title>
+    <!-- Tailwind CSS untuk Antaramuka Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js untuk Penjanaan Graf Visual Dinamik -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-page { page-break-after: always; page-break-inside: avoid; }
+            body { background-color: #ffffff !important; color: #000000 !important; }
+            .print-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+        }
+
+        /* Custom style untuk active radio buttons */
+        .option-active-ya {
+            background-color: #def7ec !important;
+            border-color: #057a55 !important;
+            color: #03543f !important;
+        }
+        .option-active-tidak {
+            background-color: #fde8e8 !important;
+            border-color: #e02424 !important;
+            color: #9b1c1c !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <header class="bg-slate-900 text-white shadow-lg no-print sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-blue-600 rounded-xl text-white font-extrabold text-xl shadow-md shadow-blue-500/35">PP</div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-tight">Aplikasi Pentaksiran Psikometrik</h1>
+                    <p class="text-xs text-slate-400">Kursus PBKK2022 - IPG Kampus Kent, Tuaran, Sabah</p>
+                </div>
+            </div>
+            <div class="text-right sm:text-left">
+                <span class="bg-slate-800 text-slate-300 text-xs px-3 py-1.5 rounded-full border border-slate-700">Mod Responden Aktif</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING TOAST SYSTEM (Ganti alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-3 no-print"></div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl w-full mx-auto px-4 py-8 flex-grow">
+
+        <!-- BAHAGIAN 1: INFORMED CONSENT & DEMOGRAFI -->
+        <section id="step-demografi" class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-8">
+                    <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Fasa 1: Persiapan & Etika</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-4 leading-tight">Informed Consent & Profil Responden</h2>
+                    <p class="text-slate-500 mt-2">Sila lengkapkan profil anda dan baca kenyataan persetujuan sebelum memulakan ujian.</p>
+                </div>
+
+                <!-- Form Profil -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Nama / Nama Samaran Responden</label>
+                        <input type="text" id="resp-nama" placeholder="Sila gunakan nama samaran (cth: Responden A)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Tingkatan / Aliran</label>
+                        <input type="text" id="resp-tingkatan" placeholder="Contoh: Tingkatan 5 Aliran Sains" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Jantina</label>
+                        <select id="resp-gender" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                            <option value="Lelaki">Lelaki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Pentadbir Ujian (Nama Anda)</label>
+                        <input type="text" id="resp-penguji" placeholder="Nama Pelajar IPG" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:ring-2 focus:ring-blue-500 focus:outline-none transition">
+                    </div>
+                </div>
+
+                <!-- Informed Consent Box -->
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 mb-6 max-h-60 overflow-y-auto text-xs text-slate-600 space-y-3 shadow-inner">
+                    <p class="font-bold text-slate-800 text-sm">PERNYATAAN PERSETUJUAN TERMAKLUM (INFORMED CONSENT)</p>
+                    <p>1. Aktiviti pentaksiran psikometrik ini dijalankan bertujuan memenuhi keperluan akademik bagi kursus PBKK2022 (Pengujian dan Pentaksiran dalam Bimbingan dan Kaunseling di Sekolah).</p>
+                    <p>2. Segala maklumat peribadi, skor mentah, dan profil keputusan ujian murid adalah SULIT dan hanya digunakan untuk tujuan penulisan laporan akademik ini sahaja.</p>
+                    <p>3. Penglibatan murid dalam aktiviti ini adalah bersifat sukarela sepenuhnya dan berhak menarik diri pada bila-bila masa.</p>
+                    <p>4. Dengan menandakan kotak di bawah, anda memberikan keizinan kepada pentadbir untuk memproses jawapan anda demi tujuan analisis data psikometrik.</p>
+                </div>
+
+                <div class="flex items-start gap-3 mb-8">
+                    <input type="checkbox" id="consent-check" class="mt-1 h-5 w-5 text-blue-600 rounded border-slate-300 focus:ring-blue-500">
+                    <label for="consent-check" class="text-sm text-slate-600 leading-tight select-none cursor-pointer">Saya memahami kenyataan di atas dan secara sukarela bersetuju membenarkan data saya digunakan untuk tujuan tugasan akademik ini.</label>
+                </div>
+
+                <button onclick="mulaiUjian()" class="w-full py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition shadow-lg shadow-blue-500/20 text-sm tracking-wide">
+                    Mulai Pentaksiran Sekarang →
+                </button>
+            </div>
+        </section>
+
+        <!-- BAHAGIAN 2: SOALAN IPS (160 ITEMS WITH PAGINATION) -->
+        <section id="step-ips" class="hidden bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300">
+            <div class="border-b border-slate-100 pb-5 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Bahagian 2</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-2">Inventori Tret Personaliti Sidek (IPS)</h2>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-400">Kemajuan IPS</p>
+                    <p class="font-bold text-lg text-indigo-600" id="ips-progress-text">0 / 160 Soalan</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Live Progress Bar -->
+            <div class="w-full bg-slate-100 h-2 rounded-full mb-8">
+                <div id="ips-progress-bar" class="bg-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl mb-6">
+                📝 <b>Arahan:</b> Sila pilih jawapan bagi setiap pernyataan di bawah yang menerangkan ciri diri anda dengan betul.
+            </p>
+
+            <!-- Container Soalan Terpaginasi -->
+            <div id="ips-paginated-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+            <!-- Paginator Controls -->
+            <div class="mt-10 pt-6 border-t border-slate-100 flex justify-between items-center">
+                <button id="ips-prev-btn" onclick="navigasiIPS(-1)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition">
+                    ← Halaman Sebelumnya
+                </button>
+                <span id="ips-page-indicator" class="text-sm text-slate-500 font-medium">Halaman 1 dari 8</span>
+                <button id="ips-next-btn" onclick="navigasiIPS(1)" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition shadow-md">
+                    Halaman Seterusnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- BAHAGIAN 3: SOALAN SDS/IMK (192 ITEMS WITH PAGINATION) -->
+        <section id="step-imk" class="hidden bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300">
+            <div class="border-b border-slate-100 pb-5 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-emerald-50 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Bahagian 3</span>
+                    <h2 class="text-2xl font-bold text-slate-900 mt-2">Inventori Minat Kerjaya Holland (SDS)</h2>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-400">Kemajuan IMK</p>
+                    <p class="font-bold text-lg text-emerald-600" id="imk-progress-text">0 / 192 Soalan</p>
+                </div>
+            </div>
+
+            <!-- Dynamic Live Progress Bar -->
+            <div class="w-full bg-slate-100 h-2 rounded-full mb-8">
+                <div id="imk-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <p class="text-sm text-slate-500 bg-slate-50 p-4 rounded-xl mb-6">
+                📝 <b>Arahan:</b> Sila tandakan maklum balas bagi setiap pernyataan di bawah yang menggambarkan minat, kecenderungan, atau kesukaan anda.
+            </p>
+
+            <!-- Container Soalan Terpaginasi -->
+            <div id="imk-paginated-container" class="space-y-6"></div>
+
+            <!-- Paginator Controls -->
+            <div class="mt-10 pt-6 border-t border-slate-100 flex justify-between items-center">
+                <button id="imk-prev-btn" onclick="navigasiIMK(-1)" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition">
+                    ← Halaman Sebelumnya
+                </button>
+                <span id="imk-page-indicator" class="text-sm text-slate-500 font-medium">Halaman 1 dari 8</span>
+                <button id="imk-next-btn" onclick="navigasiIMK(1)" class="px-5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl transition shadow-md">
+                    Halaman Seterusnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- BAHAGIAN 4: REPORT DASHBOARD & VISUALISASI JADUAL/GRAF -->
+        <section id="step-laporan" class="hidden space-y-8">
+            
+            <div class="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <span class="bg-blue-50 text-blue-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Bahagian 4: Dashboard Hasil</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-3">Laporan Analisis Pentaksiran Psikometrik</h2>
+                    <p class="text-slate-500 mt-1">Sila analisis profil psikometrik murid di bawah untuk penulisan laporan bertulis anda.</p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 no-print">
+                    <button onclick="eksportExcel()" class="px-5 py-3 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold rounded-xl transition shadow-md flex items-center gap-2 text-sm">
+                        📥 Eksport Data (Excel-CSV)
+                    </button>
+                    <button onclick="window.print()" class="px-5 py-3 bg-slate-900 hover:bg-slate-800 text-white font-semibold rounded-xl transition shadow-md flex items-center gap-2 text-sm">
+                        🖨️ Cetak / Simpan PDF
+                    </button>
+                    <button onclick="resetAplikasi()" class="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold rounded-xl transition text-sm">
+                        Reset Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profil Responden Box -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm">
+                <h3 class="text-xs font-bold text-slate-400 mb-4 tracking-wider uppercase">Profil Maklumat Responden</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">NAMA RESPONDEN (SAMARAN)</p>
+                        <p id="lap-nama" class="font-bold text-slate-800 mt-1">-</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">TINGKATAN / ALIRAN</p>
+                        <p id="lap-tingkatan" class="font-bold text-slate-800 mt-1">-</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">JANTINA</p>
+                        <p id="lap-gender" class="font-bold text-slate-800 mt-1">-</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-400 font-semibold">NAMA PENTADBIR UJIAN</p>
+                        <p id="lap-penguji" class="font-bold text-slate-800 mt-1">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IMK ANALYSIS VISUALIZATION -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 md:p-8 shadow-sm print-page">
+                <div class="border-b pb-4 mb-6">
+                    <h3 class="text-xl font-bold text-slate-900">Analisis Data IMK (RIASEK)</h3>
+                    <p class="text-slate-500 text-xs">Paparan taburan skor kecenderungan minat kerjaya berdasarkan Teori Holland.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <canvas id="chart-imk" class="max-h-72"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
+                            <p class="text-xs font-bold text-emerald-800">KOD TIGA MATA HOLLAND DOMINAN</p>
+                            <p id="lap-kod-holland" class="text-4xl font-extrabold text-emerald-600 mt-1">-</p>
+                            <p id="lap-desk-holland" class="text-xs text-emerald-700 mt-2 leading-relaxed">
+                                Formasi tiga kod abjad tertinggi yang menunjukkan kestabilan minat responden bagi pemilihan hala tuju kerjaya.
+                            </p>
+                        </div>
+                        <div>
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-slate-400 font-bold border-b">
+                                    <tr>
+                                        <th class="pb-2">KONSTRUK HOLLAND</th>
+                                        <th class="pb-2 text-center">SKOR MENTAH (MAX 32)</th>
+                                        <th class="pb-2 text-center">KEDUDUKAN (TERTIB)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-imk-rows"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IPS ANALYSIS VISUALIZATION -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 md:p-8 shadow-sm print-page">
+                <div class="border-b pb-4 mb-6">
+                    <h3 class="text-xl font-bold text-slate-900">Analisis Data Personaliti (IPS)</h3>
+                    <p class="text-slate-500 text-xs">Paparan pemarkahan peratusan bagi 15 konstruk personaliti utama dan 1 skala ketelusan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                        <canvas id="chart-ips" class="max-h-80"></canvas>
+                    </div>
+                    <div>
+                        <table class="w-full text-sm text-left">
+                            <thead class="text-xs text-slate-400 font-bold border-b">
+                                <tr>
+                                    <th class="pb-2">TRET PERSONALITI</th>
+                                    <th class="pb-2 text-center">PERATUSAN (%)</th>
+                                    <th class="pb-2 text-center">KLASIFIKASI TAHAP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-ips-rows"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ANALISIS SILANG TEKSTUAL -->
+            <div class="bg-white rounded-3xl border border-slate-100 p-6 md:p-8 shadow-sm print-page">
+                <h3 class="text-xl font-bold text-slate-900 border-b pb-4 mb-4">Interpretasi & Perbincangan Kritis</h3>
+                <div class="prose max-w-none text-slate-700 text-sm leading-relaxed space-y-4">
+                    <div id="analisis-teks" class="space-y-4"></div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- SYSTEM MODAL DIALOGS (Ganti alert/confirm) -->
+    <div id="modal-container" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl border border-slate-100 transform transition-all scale-95 duration-200">
+            <h3 class="text-lg font-bold text-slate-900" id="modal-title">Sistem Memulihkan Draf</h3>
+            <p class="text-slate-600 text-sm mt-2" id="modal-desc">Terdapat draf jawapan yang belum diselesaikan daripada sesi sebelum ini. Adakah anda mahu memulihkan draf tersebut atau memulakan sesi baharu?</p>
+            <div class="flex gap-3 mt-6 justify-end">
+                <button id="modal-btn-cancel" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm font-semibold rounded-xl transition"></button>
+                <button id="modal-btn-confirm" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-xl transition shadow-md"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-xs no-print">
+        <p>© 2026 Pentaksiran Psikometrik Bimbingan & Kaunseling IPG Kampus Kent.</p>
+    </footer>
+
+    <script>
+        const imkData = {
+            A: {
+                title: "Bahagian A: Kesukaan (Aktiviti Harian)",
+                items: [
+                    { id: 1, text: "Membaiki alat-alat elektrik", cat: "R" },
+                    { id: 2, text: "Membaiki alat-alat mekanik", cat: "R" },
+                    { id: 3, text: "Membuat benda-benda daripada kayu", cat: "R" },
+                    { id: 4, text: "Memandu trak atau traktor", cat: "R" },
+                    { id: 5, text: "Mengikuti kursus Lukisan Mekanik", cat: "R" },
+                    { id: 6, text: "Menggunakan alat-alat kerja logam dan mesin", cat: "R" },
+                    { id: 7, text: "Mengubahsuai enjin kereta atau motosikal", cat: "R" },
+                    { id: 8, text: "Mengikuti kursus Seni Perusahaan", cat: "R" },
+                    { id: 9, text: "Mengikuti kursus Kerja Kayu", cat: "R" },
+                    { id: 10, text: "Mengikuti kursus Automekanik", cat: "R" },
+                    { id: 11, text: "Membaca buku atau majalah sains", cat: "I" },
+                    { id: 12, text: "Bekerja dalam makmal penyelidikan", cat: "I" },
+                    { id: 13, text: "Membuat kerja projek sains", cat: "I" },
+                    { id: 14, text: "Merekacipta model roket", cat: "I" },
+                    { id: 15, text: "Bekerja menggunakan alat-alat kimia", cat: "I" },
+                    { id: 16, text: "Membaca subjek-subjek tertentu yang khusus", cat: "I" },
+                    { id: 17, text: "Mengikuti kursus Fizik", cat: "I" },
+                    { id: 18, text: "Mengikuti kursus Kimia", cat: "I" },
+                    { id: 19, text: "Mengikuti kursus Geometri", cat: "I" },
+                    { id: 20, text: "Mengikuti kursus Biologi", cat: "I" },
+                    { id: 21, text: "Melakar, melukis atau mewarna", cat: "A" },
+                    { id: 22, text: "Menonton lakonan / drama", cat: "A" },
+                    { id: 23, text: "Mereka bentuk perabot atau bangunan", cat: "A" },
+                    { id: 24, text: "Bermain alat muzik dalam kumpulan muzik atau orkestra", cat: "A" },
+                    { id: 25, text: "Berlatih menggunakan alat muzik", cat: "A" },
+                    { id: 26, text: "Menghadiri pertunjukan pentas atau muzik", cat: "A" },
+                    { id: 27, text: "Mencipta potret atau foto", cat: "A" },
+                    { id: 28, text: "Membaca buku-buku lakonan", cat: "A" },
+                    { id: 29, text: "Membaca atau menulis sajak", cat: "A" },
+                    { id: 30, text: "Mengikuti kursus seni lukis", cat: "A" },
+                    { id: 31, text: "Menulis surat pada kawan", cat: "S" },
+                    { id: 32, text: "Menghadiri perjumpaan-perjumpaan agama", cat: "S" },
+                    { id: 33, text: "Menganggotai kelab sosial", cat: "S" },
+                    { id: 34, text: "Menolong orang yang mempunyai masalah peribadi", cat: "S" },
+                    { id: 35, text: "Mengajar kanak-kanak", cat: "S" },
+                    { id: 36, text: "Menghadiri majlis parti", cat: "S" },
+                    { id: 37, text: "Menari", cat: "S" },
+                    { id: 38, text: "Menghadiri mesyuarat atau persidangan", cat: "S" },
+                    { id: 39, text: "Menghadiri temasya sukan", cat: "S" },
+                    { id: 40, text: "Memulakan persahabatan", cat: "S" },
+                    { id: 41, text: "Mempengaruhi orang lain", cat: "E" },
+                    { id: 42, text: "Berbincang mengenai politik", cat: "E" },
+                    { id: 43, text: "Menguruskan perniagaan sendiri", cat: "E" },
+                    { id: 44, text: "Menghadiri persidangan organisasi", cat: "E" },
+                    { id: 45, text: "Memberi ceramah", cat: "E" },
+                    { id: 46, text: "Menjadi pemimpin sebarang kumpulan", cat: "E" },
+                    { id: 47, text: "Menyelia kerja-kerja orang lain", cat: "E" },
+                    { id: 48, text: "Menemui orang-orang penting", cat: "E" },
+                    { id: 49, text: "Mengetuai kumpulan dalam mencapai matlamat", cat: "E" },
+                    { id: 50, text: "Mengambil bahagian dalam kempen politik", cat: "E" },
+                    { id: 51, text: "Menaip bahan-bahan bertulis atau surat", cat: "K" },
+                    { id: 52, text: "Mengira angka-angka dalam urusan perniagaan atau menyimpan kira-kira", cat: "K" },
+                    { id: 53, text: "Menggunakan mesin perniagaan", cat: "K" },
+                    { id: 54, text: "Menyimpan rekod-rekod perbelanjaan perniagaan", cat: "K" },
+                    { id: 55, text: "Mengikuti kursus Menaip", cat: "K" },
+                    { id: 56, text: "Mengikuti kursus Perniagaan", cat: "K" },
+                    { id: 57, text: "Mengikut kursus Simpan-Kira", cat: "K" },
+                    { id: 58, text: "Mengikuti kursus Matematik Perdagangan", cat: "K" },
+                    { id: 59, text: "Menyimpan surat-surat, laporan-laporan dan rekod-rekod dalam fail", cat: "K" },
+                    { id: 60, text: "Menulis surat-surat perniagaan", cat: "K" }
+                ]
+            },
+            B: {
+                title: "Bahagian B: Kecekapan (Keupayaan & Bakat)",
+                items: [
+                    { id: 61, text: "Menggunakan jangka volta", cat: "R" },
+                    { id: 62, text: "Melaras karburator", cat: "R" },
+                    { id: 63, text: "Menggunakan alat-alat elektrik logam di bengkel seperti gerudi elektrik", cat: "R" },
+                    { id: 64, text: "Mengolah perabot atau barang-barang daripada kayu", cat: "R" },
+                    { id: 65, text: "Membaca 'blueprints'", cat: "R" },
+                    { id: 66, text: "Membaiki kerosakan elektrik yang mudah", cat: "R" },
+                    { id: 67, text: "Membaiki alat perabot", cat: "R" },
+                    { id: 68, text: "Membuat lukisan mekanik", cat: "R" },
+                    { id: 69, text: "Membaiki kerosakan radio atau TV yang mudah", cat: "R" },
+                    { id: 70, text: "Membaiki kerosakan paip air yang mudah", cat: "R" },
+                    { id: 71, text: "Memahami fungsi tiub hampagas", cat: "I" },
+                    { id: 72, text: "Menamakan tiga jenis makanan yang mempunyai kandungan protein yang tinggi", cat: "I" },
+                    { id: 73, text: "Memahami 'separuh hayat' dalam unsur radioaktif", cat: "I" },
+                    { id: 74, text: "Menggunakan jadual logaritma", cat: "I" },
+                    { id: 75, text: "Menggunakan pengukur bolehubah untuk mendarab dan membahagi", cat: "I" },
+                    { id: 76, text: "Menggunakan mikroskop", cat: "I" },
+                    { id: 77, text: "Mengecam tiga gugusan bintang-bintang", cat: "I" },
+                    { id: 78, text: "Menerangkan fungsi-fungsi darah putih", cat: "I" },
+                    { id: 79, text: "Mentafsir formula kimia yang mudah", cat: "I" },
+                    { id: 80, text: "Memahami mengapa satelit buatan manusia tidak jatuh ke bumi", cat: "I" },
+                    { id: 81, text: "Menyanyi dalam bahagian dua atau bahagian empat dalam kumpulan nyanyian beramai-ramai", cat: "A" },
+                    { id: 82, text: "Melakukan persembahan muzik berseorangan", cat: "A" },
+                    { id: 83, text: "Berlakon dalam sebuah lakonan", cat: "A" },
+                    { id: 84, text: "Membaca sambil menterjemah sastera", cat: "A" },
+                    { id: 85, text: "Menterjemah gerak-geri moden atau ballet", cat: "A" },
+                    { id: 86, text: "Melukis gambar manusia sehingga dapat dikenali", cat: "A" },
+                    { id: 87, text: "Mencipta lukisan atau ukiran", cat: "A" },
+                    { id: 88, text: "Membuat barang-barang daripada tembikar", cat: "A" },
+                    { id: 89, text: "Mencipta pakaian, poster atau perabot", cat: "A" },
+                    { id: 90, text: "Menulis cerita atau sajak yang baik", cat: "A" },
+                    { id: 91, text: "Menerangkan sesuatu dengan jelas", cat: "S" },
+                    { id: 92, text: "Bekerjasama atau bekerja dengan orang lain", cat: "S" },
+                    { id: 93, text: "Melayan tetamu dengan baik", cat: "S" },
+                    { id: 94, text: "Mengajar kanak-kanak", cat: "S" },
+                    { id: 95, text: "Merancang hiburan untuk sesuatu majlis", cat: "S" },
+                    { id: 96, text: "Menolong orang yang mempunyai masalah peribadi", cat: "S" },
+                    { id: 97, text: "Menjadi pembantu sukarela di hospital, klinik atau di rumah orang-orang tua", cat: "S" },
+                    { id: 98, text: "Merancang aktiviti-aktiviti amal untuk sekolah", cat: "S" },
+                    { id: 99, text: "Meramal personaliti dengan baik", cat: "S" },
+                    { id: 100, text: "Melayan orang yang lebih tua daripada saya dengan baik", cat: "S" },
+                    { id: 101, text: "Menyelia kerja-kerja orang lain", cat: "E" },
+                    { id: 102, text: "Membuat orang lain bekerja mengikut cara saya", cat: "E" },
+                    { id: 103, text: "Mempunyai semangat dan daya tenaga yang tinggi", cat: "E" },
+                    { id: 104, text: "Menjadi jurujual yang cemerlang", cat: "E" },
+                    { id: 105, text: "Mewakili kumpulan mengemukakan cadangan atau aduan kepada pihak berkuasa", cat: "E" },
+                    { id: 106, text: "Memenangi hadiah untuk kerja-kerja sebagai jurujual atau pemimpin", cat: "E" },
+                    { id: 107, text: "Mengelola kelab, pertubuhan atau perkumpulan", cat: "E" },
+                    { id: 108, text: "Memulakan perniagaan sendiri", cat: "E" },
+                    { id: 109, text: "Menjadi pemimpin yang berjaya", cat: "E" },
+                    { id: 110, text: "Menjadi pendebat yang baik", cat: "E" },
+                    { id: 111, text: "Mengendalikan mesin salin atau mesin campur", cat: "K" },
+                    { id: 112, text: "Menulis trengkas", cat: "K" },
+                    { id: 113, text: "Menyimpan surat-surat atau bahan-bahan bertulis dalam fail", cat: "K" },
+                    { id: 114, text: "Memegang jawatan dalam pejabat", cat: "K" },
+                    { id: 115, text: "Menggunakan mesin simpan kira", cat: "K" },
+                    { id: 116, text: "Menggunakan mesin taip atau komputer", cat: "K" },
+                    { id: 117, text: "Membuat banyak kerja bertulis dalam masa yang singkat", cat: "K" },
+                    { id: 118, text: "Menggunakan mesin kira", cat: "K" },
+                    { id: 119, text: "Menggunakan alat pemrosesan data yang mudah seperti alat penebuk lubang", cat: "K" },
+                    { id: 120, text: "Menyimpan rekod-rekod bayaran atau jualan dengan rapi", cat: "K" }
+                ]
+            },
+            C: {
+                title: "Bahagian C: Nama Pekerjaan",
+                items: [
+                    { id: 121, text: "Mekanik Kapalterbang", cat: "R" },
+                    { id: 122, text: "Operator Janaelektrik", cat: "R" },
+                    { id: 123, text: "Pemasang Paip", cat: "R" },
+                    { id: 124, text: "Pemandu Jentera Berat", cat: "R" },
+                    { id: 125, text: "Juruukur", cat: "R" },
+                    { id: 126, text: "Merinyu Binaan", cat: "R" },
+                    { id: 127, text: "Operator Radio", cat: "R" },
+                    { id: 128, text: "Atenden Pam Minyak", cat: "R" },
+                    { id: 129, text: "Penggunting Pokok", cat: "R" },
+                    { id: 130, text: "Pereka Alat Perkakas", cat: "R" },
+                    { id: 131, text: "Pengukir Foto", cat: "R" },
+                    { id: 132, text: "Juru Elektrik", cat: "R" },
+                    { id: 133, text: "Ahli Kajicuaca", cat: "I" },
+                    { id: 134, text: "Ahli Biologi", cat: "I" },
+                    { id: 135, text: "Pengkaji Cekrawala", cat: "I" },
+                    { id: 136, text: "Ahli Zoologi", cat: "I" },
+                    { id: 137, text: "Ahli Kimia", cat: "I" },
+                    { id: 138, text: "Penyelidik Sains Bebas", cat: "I" },
+                    { id: 139, text: "Penulis Rencana Sains", cat: "I" },
+                    { id: 140, text: "Penyunting Jurnal Sains", cat: "I" },
+                    { id: 141, text: "Ahli Kajibumi", cat: "I" },
+                    { id: 142, text: "Ahli Botani", cat: "I" },
+                    { id: 143, text: "Penyelidik Sains", cat: "I" },
+                    { id: 144, text: "Ahli Fizik", cat: "I" },
+                    { id: 145, text: "Penyair", cat: "A" },
+                    { id: 146, text: "Pemimpin Simfoni", cat: "A" },
+                    { id: 147, text: "Ahli Muzik", cat: "A" },
+                    { id: 148, text: "Pengarang", cat: "A" },
+                    { id: 149, text: "Penulis Bebas", cat: "A" },
+                    { id: 150, text: "Penyusun Muzik", cat: "A" },
+                    { id: 151, text: "Peniaga Seni Lukis", cat: "A" },
+                    { id: 152, text: "Pelatih Drama", cat: "A" },
+                    { id: 153, text: "Penyanyi Konsert", cat: "A" },
+                    { id: 154, text: "Pengubah Lagu", cat: "A" },
+                    { id: 155, text: "Pengarah Pentas", cat: "A" },
+                    { id: 156, text: "Penulis Skrip Lakonan", cat: "A" },
+                    { id: 157, text: "Pendakwah / Mubaligh", cat: "S" },
+                    { id: 158, text: "Pakar Delinkuen / Jenayah Kanak-kanak", cat: "S" },
+                    { id: 159, text: "Terapis Pertuturan", cat: "S" },
+                    { id: 160, text: "Kaunselor Perkahwinan", cat: "S" },
+                    { id: 161, text: "Pengarah Padang Permainan", cat: "S" },
+                    { id: 162, text: "Guru Sains Sosial", cat: "S" },
+                    { id: 163, text: "Psikologis Perubatan", cat: "S" },
+                    { id: 164, text: "Pegawai Kebajikan Masyarakat", cat: "S" },
+                    { id: 165, text: "Penolong Pegawai Pendidikan Daerah", cat: "S" },
+                    { id: 166, text: "Kaunselor Pelajar", cat: "S" },
+                    { id: 167, text: "Penyiasat Kes Sakit Jiwa", cat: "S" },
+                    { id: 168, text: "Kaunselor Kerjaya", cat: "S" },
+                    { id: 169, text: "Jurujual Saham dan Bon", cat: "E" },
+                    { id: 170, text: "Spekulator", cat: "E" },
+                    { id: 171, text: "Wakil Pengilang", cat: "E" },
+                    { id: 172, text: "Penerbit Televisyen", cat: "E" },
+                    { id: 173, text: "Pengurus Hotel", cat: "E" },
+                    { id: 174, text: "Pegawai Eksekutif", cat: "E" },
+                    { id: 175, text: "Pengurus Restoran", cat: "E" },
+                    { id: 176, text: "Juruacara", cat: "E" },
+                    { id: 177, text: "Jurujual Berkereta", cat: "E" },
+                    { id: 178, text: "Jurujual Harta / Rumah", cat: "E" },
+                    { id: 179, text: "Pakar Perunding Perhubungan", cat: "E" },
+                    { id: 180, text: "Pengurus Kempen Ahli Politik", cat: "E" },
+                    { id: 181, text: "Penyimpan Kira-Kira", cat: "K" },
+                    { id: 182, text: "Pakar Kawalan Mutu", cat: "K" },
+                    { id: 183, text: "Penyemak Belanjawan", cat: "K" },
+                    { id: 184, text: "Perangkawan", cat: "K" },
+                    { id: 185, text: "Jurutrengkas Mahkamah", cat: "K" },
+                    { id: 186, text: "Kerani Bank", cat: "K" },
+                    { id: 187, text: "Pegawai Daftar Barang-Barang", cat: "K" },
+                    { id: 188, text: "Penilai Harga", cat: "K" },
+                    { id: 189, text: "Kerani Gaji", cat: "K" },
+                    { id: 190, text: "Penganalisa Kewangan", cat: "K" },
+                    { id: 191, text: "Pemeriksa Kira-Kira Bank", cat: "K" },
+                    { id: 192, text: "Akauntan Cukai", cat: "K" }
+                ]
+            }
+        };
+
+        const ipsItems = [
+            { id: 1, text: "Selesa memberitahu kawan-kawan mengenai apa-apa sahaja yang ada dalam fikiran saya.", cat: "EKS" },
+            { id: 2, text: "Lebih suka bekerja dengan idea-idea dari bekerja dengan data dan benda.", cat: "ITL" },
+            { id: 3, text: "Suka melakukan sesuatu mengikut cara saya sendiri dari mengikut struktur yang telah ditetapkan.", cat: "AUT" },
+            { id: 4, text: "Merasa selamat bila saya tahu orang yang saya percayai berada di samping saya.", cat: "BSD" },
+            { id: 5, text: "Suka menghadiri majlis-majlis kenduri dan perkahwinan.", cat: "EKS" },
+            { id: 6, text: "Suka membuat kritikan yang membina mengenai apa-apa sahaja bahan yang saya baca.", cat: "ANA" },
+            { id: 7, text: "Lebih selesa tinggal di kawasan yang tidak mempunyai ramai jiran tetangga.", cat: "INT" },
+            { id: 8, text: "Sukakan suasana kehidupan yang berubah-ubah.", cat: "KPL" },
+            { id: 9, text: "Tidak mudah kecewa apabila berhadapan dengan masalah-masalah yang rumit.", cat: "THN" },
+            { id: 10, text: "Selalu mengelak dari bertanya kerana takut akan salah.", cat: "KRD" },
+            { id: 11, text: "Mempunyai keinginan supaya orang lain menganggap diri saya sebagai pemimpin.", cat: "MGL" },
+            { id: 12, text: "Menolong sedaya upaya kawan-kawan yang menghadapi masalah.", cat: "TLG" },
+            { id: 13, text: "Mengharapkan sanjungan dari kawan-kawan untuk mengelakkan diri dari rasa tertekan.", cat: "SOK" },
+            { id: 14, text: "Suka kepada kerja-kerja yang mempunyai struktur yang jelas.", cat: "STR" },
+            { id: 15, text: "Mengharapkan supaya orang lain menganggap saya sebagai orang yang amat berjaya.", cat: "PCP" },
+            { id: 16, text: "Sepanjang ingatan saya, saya tidak pernah meradang dengan sesiapa.", cat: "TPU" },
+            { id: 17, text: "Selesa meminta pertolongan dari kawan-kawan dan ahli-ahli profesional bila menghadapi masalah.", cat: "BSD" },
+            { id: 18, text: "Memikirkan secara kritikal setiap perkara yang saya buat dan lihat.", cat: "ANA" },
+            { id: 19, text: "Memikirkan sendiri cara-cara untuk menyelesaikan masalah yang saya hadapi.", cat: "AUT" },
+            { id: 20, text: "Mengelak daripada memperkatakan perkara-perkara yang boleh menyebabkan orang lain marah.", cat: "TLG" },
+            { id: 21, text: "Suka berucap semasa berada dalam kumpulan yang besar.", cat: "MGL" },
+            { id: 22, text: "Suka memikirkan masalah-masalah yang rumit dan mencabar.", cat: "ITL" },
+            { id: 23, text: "Sering kali memendamkan perasaan saya agar tidak diketahui oleh orang lain.", cat: "INT" },
+            { id: 24, text: "Tidak suka terikat dengan jadual yang ketat untuk aktiviti masa lapang.", cat: "KPL" },
+            { id: 25, text: "Selalu tidur lewat untuk menyelesaikan tugas-tugas yang telah dimulakan.", cat: "THN" },
+            { id: 26, text: "Merasa kecewa bila memikirkan diri saya tidak berupaya mengawal keadaan.", cat: "KRD" },
+            { id: 27, text: "Selalu membuat keputusan-keputusan penting bersendirian tanpa mengharapkan bantuan daripada orang lain.", cat: "AUT" },
+            { id: 28, text: "Tidak sampai hati melihat orang dihukum walaupun ianya telah diadili.", cat: "TLG" },
+            { id: 29, text: "Ingin supaya orang lain simpati dengan masalah hidup yang saya alami.", cat: "SOK" },
+            { id: 30, text: "Suka melakukan kerja dengan kemas dan teratur.", cat: "STR" },
+            { id: 31, text: "Beranggapan adalah penting mempunyai pekerjaan yang orang lain tidak berupaya melakukannya.", cat: "PCP" },
+            { id: 32, text: "Saya tidak pernah mengumpat tentang diri seseorang.", cat: "TPU" },
+            { id: 33, text: "Selesa meminta kembali barang-barang yang telah dipinjam oleh kawan.", cat: "AGR" },
+            { id: 34, text: "Berminat membaca buku-buku bercorak akademik, falsafah, dan psikologi.", cat: "ITL" },
+            { id: 35, text: "Akan menghadiri sesuatu majlis jika saya rasa ingin berbuat demikian.", cat: "AUT" },
+            { id: 36, text: "Selalu memihak kepada kumpulan yang mendapat suara majoriti.", cat: "BSD" },
+            { id: 37, text: "Percaya bahawa diri saya adalah seorang yang peramah dan mudah mesra.", cat: "EKS" },
+            { id: 38, text: "Lebih selesa mendampingi dengan orang yang intelek berbanding orang yang praktikal.", cat: "ITL" },
+            { id: 39, text: "Jarang bercakap di dalam sesuatu sesi perbualan atau perbincangan.", cat: "INT" },
+            { id: 40, text: "Merasa seakan-akan berminat kepada semua perkara.", cat: "KPL" },
+            { id: 41, text: "Akan menyelesaikan sesuatu kerja sebelum memulakan sesuatu kerja yang lain.", cat: "THN" },
+            { id: 42, text: "Percaya bahawa orang lain membuat sesuatu kerja lebih baik daripada saya.", cat: "KRD" },
+            { id: 43, text: "Lebih suka menjadi ketua daripada menjadi pengikut.", cat: "MGL" },
+            { id: 44, text: "Sedia memberi pertolongan kepada orang lain tidak kira pertolongan itu diperlukan atau tidak.", cat: "TLG" },
+            { id: 45, text: "Selalu menceritakan masalah-masalah peribadi saya kepada orang lain.", cat: "SOK" },
+            { id: 46, text: "Suka kepada aktiviti-aktiviti yang memerlukan perhatian dan tumpuan terperinci.", cat: "STR" },
+            { id: 47, text: "Mencuba bersungguh-sungguh dalam melakukan apa sahaja kerja.", cat: "PCP" },
+            { id: 48, text: "Saya tidak pernah memecahkan rahsia kawan-kawan saya.", cat: "TPU" },
+            { id: 49, text: "Mudah melenting apabila kerja yang saya lakukan tidak menjadi.", cat: "AGR" },
+            { id: 50, text: "Berminat untuk mencipta idea-idea dan teori-teori baru yang berhubung dengan manusia.", cat: "KRT" },
+            { id: 51, text: "Tidak mengharapkan orang lain membantu menyelesaikan kerja-kerja saya.", cat: "AUT" },
+            { id: 52, text: "Suka menerima pimpinan orang lain.", cat: "BSD" },
+            { id: 53, text: "Mudah memulakan perbualan dengan orang-orang yang belum saya kenali.", cat: "EKS" },
+            { id: 54, text: "Suka menyelesaikan masalah-masalah yang dihadapi melalui kajian dan penyelidikan.", cat: "ANA" },
+            { id: 55, text: "Mengelak daripada bercakap dengan orang lain melainkan jika ditegur terlebih dahulu.", cat: "INT" },
+            { id: 56, text: "Merasa bosan semasa tiada kerja-kerja baru yang boleh dibuat.", cat: "KPL" },
+            { id: 57, text: "Akan melakukan kerja-kerja yang susah walaupun peluang untuk berjaya adalah tipis.", cat: "THN" },
+            { id: 58, text: "Rasa tidak puas hati dengan apa yang telah saya capai dan perolehi sehingga kini.", cat: "KRD" },
+            { id: 59, text: "Suka membuat keputusan untuk kumpulan.", cat: "MGL" },
+            { id: 60, text: "Selalu meminjamkan barang-barang yang saya sayangi kepada kawan-kawan yang memerlukan.", cat: "TLG" },
+            { id: 61, text: "Selalu mengharapkan belaian kasih sayang dan perhatian dari orang lain.", cat: "SOK" },
+            { id: 62, text: "Ada jadual makan dan tidur yang tetap untuk setiap hari.", cat: "STR" },
+            { id: 63, text: "Suka menerima hadiah-hadiah dan anugerah-anugerah bagi setiap pencapaian cemerlang yang saya perolehi.", cat: "PCP" },
+            { id: 64, text: "Saya sentiasa bersetuju dengan pendapat ibu bapa saya.", cat: "TPU" },
+            { id: 65, text: "Akan berterus terang menyatakan tingkahlakunya telah menyakitkan hati saya.", cat: "AGR" },
+            { id: 66, text: "Suka menganalisis personaliti individu yang saya temui.", cat: "ANA" },
+            { id: 67, text: "Tidak suka dikawal oleh individu yang mempunyai autoriti.", cat: "AUT" },
+            { id: 68, text: "Tidak akan melanggar peraturan yang telah ditetapkan walaupun saya tidak bersetuju dengan peraturan itu.", cat: "BSD" },
+            { id: 69, text: "Cenderung bercakap lebih banyak dari orang lain bila berada di dalam sesuatu kumpulan.", cat: "EKS" },
+            { id: 70, text: "Suka melibatkan diri dalam perbincangan mengenai idea-idea yang abstraks.", cat: "ITL" },
+            { id: 71, text: "Suka menghabiskan waktu petang seorang diri dari berbual dan bermain dengan kawan-kawan.", cat: "INT" },
+            { id: 72, text: "Selalu mengubah program and aktiviti yang telah saya rancangkan.", cat: "KPL" },
+            { id: 73, text: "Boleh bekerja dalam jangka masa yang panjang tanpa mudah merasa letih dan jemu.", cat: "THN" },
+            { id: 74, text: "Rasa bersalah terhadap beberapa perkara buruk yang telah saya lakukan pada masa lalu.", cat: "KRD" },
+            { id: 75, text: "Akan mengambil alih tugas kepimpinan apabila suasana berada dalam keadaan tertekan.", cat: "MGL" },
+            { id: 76, text: "Gembira menghabiskan sebahagian daripada masa saya membantu menyelesaikan masalah-masalah sosial.", cat: "TLG" },
+            { id: 77, text: "Merasa perlu mencurahkan perasaan yang terkandung di dalam hati saya kepada kawan-kawan.", cat: "SOK" },
+            { id: 78, text: "Menyusun idea and pemikiran saya dengan cermat sebelum memulakan perbualan.", cat: "STR" },
+            { id: 79, text: "Berusaha bersungguh-sungguh untuk mencapai kemenangan dalam apa-apa sahaja aktiviti yang bercorak pertandingan.", cat: "PCP" },
+            { id: 80, text: "Saya tidak pernah tersinggung apabila ditegur oleh kawan-kawan.", cat: "TPU" },
+            { id: 81, text: "Selesa bertanya apabila arahan yang diberikan oleh ketua kurang jelas.", cat: "AGR" },
+            { id: 82, text: "Suka melibatkan diri dalam perbincangan yang berkaitan dengan falsafah hidup bermasyarakat yang ideal.", cat: "ITL" },
+            { id: 83, text: "Suka melakukan kerja-kerja yang tidak melibatkan arahan, persetujuan dan pendapat orang lain.", cat: "AUT" },
+            { id: 84, text: "Meminta pendapat and persetujuan orang lain sebelum memulakan sesuatu pekerjaan.", cat: "BSD" },
+            { id: 85, text: "Suka kepada aktiviti yang melibatkan orang ramai.", cat: "EKS" },
+            { id: 86, text: "Selalu menghabiskan masa dalam perpustakaan membaca buku-buku yang bercorak akademik.", cat: "ANA" },
+            { id: 87, text: "Suka menyendiri melayan fikiran.", cat: "INT" },
+            { id: 88, text: "Selesa dalam menghadapi situasi-situasi baru.", cat: "KPL" },
+            { id: 89, text: "Jarang menangguhkan kerja yang telah diberikan kepada saya walaupun saya tidak suka.", cat: "THN" },
+            { id: 90, text: "Merasa diri saya gagal bila orang lain membuat kerja lebih baik daripada saya.", cat: "KRD" },
+            { id: 91, text: "Bercita-cita menjadi pemimpin sesebuah kelab atau organisasi.", cat: "MGL" },
+            { id: 92, text: "Ingin bergiat cergas dalam persatuan yang bertanggungjawab membantu individu yang kurang bernasib baik.", cat: "TLG" },
+            { id: 93, text: "Selalu meminta kepastian orang lain bahawa apa yang saya buat dan katakan adalah betul.", cat: "SOK" },
+            { id: 94, text: "Sentiasa menjaga ruang tempat kerja saya supaya kelihatan bersih dan kemas.", cat: "STR" },
+            { id: 95, text: "Melihat diri saya sebagai orang yang bercita-cita tinggi.", cat: "PCP" },
+            { id: 96, text: "Saya tidak pernah berselisih faham dengan sesiapa.", cat: "TPU" },
+            { id: 97, text: "Akan terus bertanya sehingga saya berpuas hati dengan jawapan yang diberi.", cat: "AGR" },
+            { id: 98, text: "Selalu memikirkan jalan-jalan penyelesaian kepada bermacam-macam masalah sosial, politik dan ekonomi.", cat: "ANA" },
+            { id: 99, text: "Melakukan sesuatu mengikut cara saya sendiri tanpa memikirkan apa orang lain akan kata.", cat: "AUT" },
+            { id: 100, text: "Lebih banyak bertolak ansur mengenai sesuatu perkara berbanding dengan orang lain.", cat: "BSD" },
+            { id: 101, text: "Selesa bercakap dengan seseorang walaupun bertemu buat kali pertama.", cat: "EKS" },
+            { id: 102, text: "Suka menulis ulasan kritikal mengenai buku-buku dan artikel-artikel bercorak akademik yang saya baca.", cat: "ITL" },
+            { id: 103, text: "Merasa gugup bercakap di hadapan khalayak ramai.", cat: "INT" },
+            { id: 104, text: "Tidak suka tinggal di sesuatu tempat dalam satu jangka masa yang lama.", cat: "KPL" },
+            { id: 105, text: "Akan meneruskan kerja-kerja yang menghadapi kebuntuan, walaupun orang lain telah menarik diri.", cat: "THN" },
+            { id: 106, text: "Merasakan bahawa kehidupan saya adalah tidak mengembirakan.", cat: "KRD" },
+            { id: 107, text: "Selalu mempengaruhi orang lain supaya menerima pendapat saya.", cat: "MGL" },
+            { id: 108, text: "Pelajar percaya bahawa menolong orang lain adalah sama penting dengan menolong diri sendiri.", cat: "TLG" },
+            { id: 109, text: "Rasa sedih menghadapi masalah-masalah peribadi bersendirian tanpa sokongan dari kawan-kawan.", cat: "SOK" },
+            { id: 110, text: "Merancang dengan teliti matlamat yang ingin saya capai di masa akan datang.", cat: "STR" },
+            { id: 111, text: "Merasakan bahawa kejayaan orang lain selalu mendorong saya untuk mencuba dengan lebih bersungguh-sungguh.", cat: "PCP" },
+            { id: 112, text: "Sejarah kehidupan saya sentiasa menyeronokkan dan mengembirakan.", cat: "TPU" },
+            { id: 113, text: "Lebih selesa membuat kerja-kerja yang telah saya rancang dari membuat kerja yang disuruh oleh orang lain.", cat: "AUT" },
+            { id: 114, text: "Berminat mencari sebab musabab mengenai tingkahlaku dan permasalahan manusia.", cat: "ANA" },
+            { id: 115, text: "Selalu bertindak mengikut keyakinan diri.", cat: "AUT" },
+            { id: 116, text: "Merasa perlu bergantung kepada individu yang saya percayai bagi membentuk nilai-nilai hidup saya.", cat: "BSD" },
+            { id: 117, text: "Lebih selesa berinteraksi dengan individu yang tidak saya kenali dari duduk seorang diri.", cat: "EKS" },
+            { id: 118, text: "Sering memikirkan sebab-sebab berlakunya masalah di dunia ini serta cara penyelesaiannya.", cat: "ITL" },
+            { id: 119, text: "Selalu merasa bimbang bila bertemu dengan orang yang belum saya kenali.", cat: "INT" },
+            { id: 120, text: "Suka membuat sesuatu kerja hanya disebabkan ianya berbeza dari yang lain.", cat: "KRT" },
+            { id: 121, text: "Akan menyelesaikan segala tugas yang diamanahkan kepada saya walaupun saya terpaksa bekerja lebih masa.", cat: "THN" },
+            { id: 122, text: "Merasakan yang diri saya patut dihukum kerana telah melakukan sesuatu yang salah.", cat: "KRD" },
+            { id: 123, text: "Suka kepada aktiviti-aktiviti kumpulan di mana saya bertindak sebagai ketua.", cat: "MGL" },
+            { id: 124, text: "Mudah mesra dan mudah membina persahabatan dengan orang lain.", cat: "EKS" },
+            { id: 125, text: "Merasa kecewa bila orang lain tidak menghargai diri saya.", cat: "SOK" },
+            { id: 126, text: "Merancang semua aktiviti-aktiviti supaya ia dapat dijalankan dengan lancar.", cat: "STR" },
+            { id: 127, text: "Mempunyai keinginan yang tinggi untuk lebih berjaya daripada orang lain.", cat: "PCP" },
+            { id: 128, text: "Walaupun rakan-rakan selalu membuatkan saya ternanti-nanti, saya tidak pernah marah.", cat: "TPU" },
+            { id: 129, text: "Agak mudah marah berbanding dengan kawan-kawan saya yang lain.", cat: "AGR" },
+            { id: 130, text: "Memperuntukkan masa yang agak banyak bagi memikirkan masalah-masalah rumit yang perlu diselesaikan.", cat: "ANA" },
+            { id: 131, text: "Percaya yang saya mempunyai hak untuk menentukan sendiri apa yang ingin saya lakukan.", cat: "AUT" },
+            { id: 132, text: "Lebih suka meminta nasihat dari orang lain daripada cuba menyelesaikan masalah saya sendiri.", cat: "BSD" },
+            { id: 133, text: "Menganggap diri saya sebagai orang yang mudah untuk didampingi.", cat: "EKS" },
+            { id: 134, text: "Merasakan yang diri saya lebih berkebolehan membuat sesuatu kerja berbanding dengan kawan-kawan saya yang lain.", cat: "PCP" },
+            { id: 135, text: "Merasa amat sukar memberitahu orang lain mengenai diri saya.", cat: "INT" },
+            { id: 136, text: "Ingin mencuba sesuatu sekurang-kurangnya sekali.", cat: "KPL" },
+            { id: 137, text: "Bila saya membuat sesuatu keputusan, jarang sekali saya akan mengubahnya.", cat: "THN" },
+            { id: 138, text: "Percaya bahawa diri saya mempunyai lebih banyak masalah peribadi orang lain.", cat: "KRD" },
+            { id: 139, text: "Gembira jika saya terpilih untuk memegang jawatan yang mempunyai autoriti.", cat: "MGL" },
+            { id: 140, text: "Percaya bahawa kebanyakan orang yang saya temui boleh menjadi kawan kepada saya.", cat: "EKS" },
+            { id: 141, text: "Ingin supaya diri saya difahami and diterima oleh orang lain.", cat: "SOK" },
+            { id: 142, text: "Bekerja lebih efektif mengikut jadual yang telah dirancang terlebih dahulu.", cat: "STR" },
+            { id: 143, text: "Suka mengisi masa lapang dengan aktiviti-aktiviti and kerja-kerja yang mencabar.", cat: "PCP" },
+            { id: 144, text: "Saya tidak pernah jemu melakukan kerja yang berulang-ulang.", cat: "TPU" },
+            { id: 145, text: "Suka kepada perdebatan yang hangat tidak kira sama ada saya menang atau kalah.", cat: "AGR" },
+            { id: 146, text: "Suka membaca buku-buku yang boleh membantu saya mengenali diri dengan lebih baik.", cat: "KRT" },
+            { id: 147, text: "Berpendapat bahawa apa yang betul dan apa yang salah adalah ditentukan diri sendiri.", cat: "AUT" },
+            { id: 148, text: "Tidak akan memulakan sesuatu kerja bila saya dapati orang lain tidak berminat.", cat: "BSD" },
+            { id: 149, text: "Mempunyai ramai sahabat dan kenalan.", cat: "EKS" },
+            { id: 150, text: "Suka berbincang mengenai konsep-konsep dan idea-idea.", cat: "ITL" },
+            { id: 151, text: "Akan mengelak situasi-situasi yang memaksa saya berinteraksi dengan orang ramai.", cat: "INT" },
+            { id: 152, text: "Merasa bosan hidup dalam keadaan yang stabil di sepanjang masa tanpa perubahan.", cat: "KPL" },
+            { id: 153, text: "Tidak suka membiarkan sesuatu kerja terbengkalai tanpa mencari jalan penyelesaian.", cat: "THN" },
+            { id: 154, text: "Takut akan kecewa dalam mengharungi hidup.", cat: "KRD" },
+            { id: 155, text: "Akan memilih pekerjaan di mana saya mempunyai tanggungjawab penuh untuk menyelia.", cat: "MGL" },
+            { id: 156, text: "Suka melawati kawan-kawan dan jiran-jiran saya yang sakit.", cat: "TLG" },
+            { id: 157, text: "Akan meminta pertolongan kawan-kawan yang lain apabila menghadapi kebuntuan.", cat: "SOK" },
+            { id: 158, text: "Rasa kecewa bila ada sesuatu yang mengganggu perjalanan rancangan saya.", cat: "STR" },
+            { id: 159, text: "Ingin diiktiraf sebagai seorang yang berpengaruh.", cat: "PCP" },
+            { id: 160, text: "Saya tidak pernah cemburu walaupun orang disayangi bermesra dengan orang lain.", cat: "TPU" }
+        ];
+
+        // STATE MANAGER APLIKASI
+        let currentStep = 'demografi';
+        const userAnswersIMK = {}; // Menyimpan jawapan IMK (null / 'YA' / 'TIDAK')
+        const userAnswersIPS = {}; // Menyimpan jawapan IPS (null / 'YA' / 'TIDAK')
+
+        // Paginasi States (Halaman mengandungi siri barisan soalan)
+        let imkPage = 1;
+        const imkItemsPerPage = 24; // 8 Halaman total untuk 192 Soalan
+        let ipsPage = 1;
+        const ipsItemsPerPage = 20; // 8 Halaman total untuk 160 Soalan
+
+        let chartIMKInstance = null;
+        let chartIPSInstance = null;
+
+        // Inisialisasi Kunci Objek Jawapan Kosong
+        for(let i=1; i<=192; i++) { userAnswersIMK[i] = null; }
+        for(let i=1; i<=160; i++) { userAnswersIPS[i] = null; }
+
+        function checkSavedDraft() {
+            const savedIMK = localStorage.getItem('draft_userAnswersIMK');
+            const savedIPS = localStorage.getItem('draft_userAnswersIPS');
+            const savedDemografi = localStorage.getItem('draft_demografi');
+
+            if (savedIMK || savedIPS || savedDemografi) {
+                // Tampilkan Modal Dialog Kustom (Tiada Native confirm)
+                showModal(
+                    "Sistem Pemulihan Draf",
+                    "Terdapat draf jawapan yang belum diselesaikan daripada sesi sebelum ini. Adakah anda mahu memulihkan draf tersebut atau memulakan sesi baharu?",
+                    "Mula Baharu",
+                    "Pulihkan Draf",
+                    () => {
+                        // Sesi Baharu
+                        localStorage.clear();
+                        hideModal();
+                        showToast("Sesi baharu dimulakan.", "info");
+                    },
+                    () => {
+                        // Pulihkan Draf
+                        if (savedIMK) Object.assign(userAnswersIMK, JSON.parse(savedIMK));
+                        if (savedIPS) Object.assign(userAnswersIPS, JSON.parse(savedIPS));
+                        if (savedDemografi) {
+                            const demo = JSON.parse(savedDemografi);
+                            document.getElementById('resp-nama').value = demo.nama || "";
+                            document.getElementById('resp-tingkatan').value = demo.tingkatan || "";
+                            document.getElementById('resp-gender').value = demo.gender || "Lelaki";
+                            document.getElementById('resp-penguji').value = demo.penguji || "";
+                        }
+                        hideModal();
+                        renderIMKPage();
+                        renderIPSPage();
+                        showToast("Draf dikesan and berjaya dipulihkan!", "success");
+                    }
+                );
+            }
+        }
+
+        function autoSaveState() {
+            localStorage.setItem('draft_userAnswersIMK', JSON.stringify(userAnswersIMK));
+            localStorage.setItem('draft_userAnswersIPS', JSON.stringify(userAnswersIPS));
+            
+            const demo = {
+                nama: document.getElementById('resp-nama').value.trim(),
+                tingkatan: document.getElementById('resp-tingkatan').value.trim(),
+                gender: document.getElementById('resp-gender').value,
+                penguji: document.getElementById('resp-penguji').value.trim()
+            };
+            localStorage.setItem('draft_demografi', JSON.stringify(demo));
+        }
+
+        let modalConfirmCallback = null;
+        let modalCancelCallback = null;
+
+        function showModal(title, desc, cancelText, confirmText, onCancel, onConfirm) {
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            
+            const cancelBtn = document.getElementById('modal-btn-cancel');
+            const confirmBtn = document.getElementById('modal-btn-confirm');
+            
+            cancelBtn.innerText = cancelText;
+            confirmBtn.innerText = confirmText;
+            
+            modalCancelCallback = onCancel;
+            modalConfirmCallback = onConfirm;
+            
+            cancelBtn.onclick = () => { if(modalCancelCallback) modalCancelCallback(); };
+            confirmBtn.onclick = () => { if(modalConfirmCallback) modalConfirmCallback(); };
+            
+            document.getElementById('modal-container').classList.remove('hidden');
+        }
+
+        function hideModal() {
+            document.getElementById('modal-container').classList.add('hidden');
+        }
+
+        function renderIMKPage() {
+            const container = document.getElementById('imk-paginated-container');
+            container.innerHTML = "";
+
+            const startIdx = (imkPage - 1) * imkItemsPerPage;
+            const endIdx = startIdx + imkItemsPerPage;
+
+            // Rumpun soalan dari 3 fasa A, B, C digabungkan ke siri linear 1-192
+            const allIMKList = [];
+            for (const key in imkData) {
+                allIMKList.push(...imkData[key].items);
+            }
+
+            const pageItems = allIMKList.slice(startIdx, endIdx);
+
+            pageItems.forEach(item => {
+                const isYa = userAnswersIMK[item.id] === 'YA';
+                const isTidak = userAnswersIMK[item.id] === 'TIDAK';
+
+                const card = document.createElement('div');
+                card.id = `imk-card-${item.id}`;
+                card.className = `flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 bg-white rounded-xl border ${
+                    userAnswersIMK[item.id] === null ? 'border-slate-100' : 'border-slate-200 shadow-sm'
+                } hover:shadow-sm transition-all duration-200 gap-4`;
+                card.innerHTML = `
+                    <div class="flex-1">
+                        <span class="text-xs font-bold text-slate-400 block mb-1">SOALAN ${item.id}</span>
+                        <p class="text-sm font-medium text-slate-800">${item.text}</p>
+                    </div>
+                    <div class="flex gap-2 self-end sm:self-auto">
+                        <button onclick="setJawapanIMK(${item.id}, 'YA')" class="px-4 py-2 border rounded-lg text-xs font-bold tracking-wider transition-all duration-200 ${isYa ? 'option-active-ya' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                            YA
+                        </button>
+                        <button onclick="setJawapanIMK(${item.id}, 'TIDAK')" class="px-4 py-2 border rounded-lg text-xs font-bold tracking-wider transition-all duration-200 ${isTidak ? 'option-active-tidak' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                            TIDAK
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Update Page Controls
+            document.getElementById('imk-page-indicator').innerText = `Halaman ${imkPage} dari 8`;
+            document.getElementById('imk-prev-btn').disabled = imkPage === 1;
+            document.getElementById('imk-prev-btn').style.opacity = imkPage === 1 ? "0.5" : "1";
+
+            // Update progress bar
+            updateProgressIMK();
+        }
+
+        function setJawapanIMK(id, jawapan) {
+            userAnswersIMK[id] = jawapan;
+            autoSaveState();
+            renderIMKPage();
+        }
+
+        function updateProgressIMK() {
+            let answered = 0;
+            for(let i=1; i<=192; i++) {
+                if(userAnswersIMK[i] !== null) answered++;
+            }
+            const pct = Math.round((answered / 192) * 100);
+            document.getElementById('imk-progress-bar').style.width = `${pct}%`;
+            document.getElementById('imk-progress-text').innerText = `${answered} / 192 Soalan`;
+        }
+
+        function navigasiIMK(dir) {
+            // Sebelum beralih halaman, semak jika ada soalan yang belum dijawab di halaman semasa
+            const startIdx = (imkPage - 1) * imkItemsPerPage;
+            let skipped = [];
+            for (let i = startIdx + 1; i <= startIdx + imkItemsPerPage; i++) {
+                if (userAnswersIMK[i] === null) {
+                    skipped.push(i);
+                    // Tambah penunjuk sempadan merah sementara pada elemen yang terlepas
+                    const elem = document.getElementById(`imk-card-${i}`);
+                    if (elem) {
+                        elem.classList.remove('border-slate-100', 'border-slate-200');
+                        elem.classList.add('border-red-500', 'bg-red-50/10');
+                    }
+                }
+            }
+
+            if (dir === 1 && skipped.length > 0) {
+                showToast(`Sila jawab soalan ${skipped.join(', ')} terlebih dahulu sebelum ke halaman seterusnya.`, 'warning');
+                return;
+            }
+
+            // Jika di halaman terakhir, maka tamat & kira keputusan
+            if (imkPage === 8 && dir === 1) {
+                // Semak keseluruhan instrumen
+                let incomplete = [];
+                for(let i=1; i<=192; i++) {
+                    if(userAnswersIMK[i] === null) incomplete.push(i);
+                }
+                if (incomplete.length > 0) {
+                    showToast(`Sila selesaikan kesemua 192 soalan IMK. Baki tertinggal: ${incomplete.length} item.`, 'warning');
+                    return;
+                }
+                prosesHasilAkhir();
+                return;
+            }
+
+            imkPage += dir;
+            if (imkPage < 1) imkPage = 1;
+            if (imkPage > 8) imkPage = 8;
+
+            renderIMKPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderIPSPage() {
+            const container = document.getElementById('ips-paginated-container');
+            container.innerHTML = "";
+
+            const startIdx = (ipsPage - 1) * ipsItemsPerPage;
+            const endIdx = startIdx + ipsItemsPerPage;
+
+            const pageItems = ipsItems.slice(startIdx, endIdx);
+
+            pageItems.forEach(item => {
+                const isYa = userAnswersIPS[item.id] === 'YA';
+                const isTidak = userAnswersIPS[item.id] === 'TIDAK';
+
+                const card = document.createElement('div');
+                card.id = `ips-card-${item.id}`;
+                card.className = `flex flex-col justify-between p-4 bg-white rounded-xl border ${
+                    userAnswersIPS[item.id] === null ? 'border-slate-100' : 'border-slate-200 shadow-sm'
+                } hover:shadow-sm transition-all duration-200 gap-3`;
+                card.innerHTML = `
+                    <div>
+                        <span class="text-xs font-bold text-slate-400 block mb-1">SOALAN ${item.id}</span>
+                        <p class="text-sm font-medium text-slate-800">${item.text}</p>
+                    </div>
+                    <div class="flex gap-2 self-end mt-2">
+                        <button onclick="setJawapanIPS(${item.id}, 'YA')" class="px-4 py-2 border rounded-lg text-xs font-bold tracking-wider transition-all duration-200 ${isYa ? 'option-active-ya' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                            YA
+                        </button>
+                        <button onclick="setJawapanIPS(${item.id}, 'TIDAK')" class="px-4 py-2 border rounded-lg text-xs font-bold tracking-wider transition-all duration-200 ${isTidak ? 'option-active-tidak' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                            TIDAK
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Update Page Controls
+            document.getElementById('ips-page-indicator').innerText = `Halaman ${ipsPage} dari 8`;
+            document.getElementById('ips-prev-btn').disabled = ipsPage === 1;
+            document.getElementById('ips-prev-btn').style.opacity = ipsPage === 1 ? "0.5" : "1";
+
+            updateProgressIPS();
+        }
+
+        function setJawapanIPS(id, jawapan) {
+            userAnswersIPS[id] = jawapan;
+            autoSaveState();
+            renderIPSPage();
+        }
+
+        function updateProgressIPS() {
+            let answered = 0;
+            for(let i=1; i<=160; i++) {
+                if(userAnswersIPS[i] !== null) answered++;
+            }
+            const pct = Math.round((answered / 160) * 100);
+            document.getElementById('ips-progress-bar').style.width = `${pct}%`;
+            document.getElementById('ips-progress-text').innerText = `${answered} / 160 Soalan`;
+        }
+
+        function navigasiIPS(dir) {
+            const startIdx = (ipsPage - 1) * ipsItemsPerPage;
+            let skipped = [];
+            for (let i = startIdx + 1; i <= startIdx + ipsItemsPerPage; i++) {
+                if (userAnswersIPS[i] === null) {
+                    skipped.push(i);
+                    const elem = document.getElementById(`ips-card-${i}`);
+                    if (elem) {
+                        elem.classList.remove('border-slate-100', 'border-slate-200');
+                        elem.classList.add('border-red-500', 'bg-red-50/10');
+                    }
+                }
+            }
+
+            if (dir === 1 && skipped.length > 0) {
+                showToast(`Sila jawab soalan ${skipped.join(', ')} terlebih dahulu sebelum ke halaman seterusnya.`, 'warning');
+                return;
+            }
+
+            if (ipsPage === 8 && dir === 1) {
+                // Semak keseluruhan instrumen IPS sebelum beralih ke IMK
+                let incomplete = [];
+                for(let i=1; i<=160; i++) {
+                    if(userAnswersIPS[i] === null) incomplete.push(i);
+                }
+                if (incomplete.length > 0) {
+                    showToast(`Sila selesaikan kesemua 160 soalan IPS. Baki tertinggal: ${incomplete.length} item.`, 'warning');
+                    return;
+                }
+                selesaiIPS();
+                return;
+            }
+
+            ipsPage += dir;
+            if (ipsPage < 1) ipsPage = 1;
+            if (ipsPage > 8) ipsPage = 8;
+
+            renderIPSPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 transform translate-y-2 opacity-0 transition-all duration-300 ${
+                type === 'warning' ? 'bg-amber-50 border-amber-200 text-amber-800' :
+                type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+                'bg-blue-50 border-blue-200 text-blue-800'
+            }`;
+            toast.innerHTML = `<span>⚡</span> <p>${message}</p>`;
+            container.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Remove after 4s
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function mulaiUjian() {
+            const consent = document.getElementById('consent-check').checked;
+            const nama = document.getElementById('resp-nama').value.trim();
+            const tingkatan = document.getElementById('resp-tingkatan').value.trim();
+
+            if (!nama || !tingkatan) {
+                showToast("Sila isi Nama Responden dan Tingkatan terlebih dahulu.", "warning");
+                return;
+            }
+            if (!consent) {
+                showToast("Anda mesti menanda kotak Persetujuan Termaklum sebelum memulakan ujian.", "warning");
+                return;
+            }
+
+            document.getElementById('step-demografi').className = "hidden";
+            document.getElementById('step-ips').className = "block bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300";
+            currentStep = 'ips';
+            renderIPSPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selesaiIPS() {
+            document.getElementById('step-ips').className = "hidden";
+            document.getElementById('step-imk').className = "block bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300";
+            currentStep = 'imk';
+            renderIMKPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Bahagian 2 selesai. Sila teruskan dengan menjawab soalan IMK.", "success");
+        }
+
+        function kembaliKeIMK() {
+            document.getElementById('step-imk').className = "hidden";
+            document.getElementById('step-ips').className = "block bg-white rounded-3xl shadow-sm border border-slate-100 p-6 md:p-10 transition-all duration-300";
+            currentStep = 'ips';
+            renderIPSPage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prosesHasilAkhir() {
+            // Ambil Data Demografi
+            const nama = document.getElementById('resp-nama').value.trim() || "Responden X";
+            const tingkatan = document.getElementById('resp-tingkatan').value.trim() || "Tingkatan 5";
+            const gender = document.getElementById('resp-gender').value;
+            const penguji = document.getElementById('resp-penguji').value.trim() || "Guru Kaunselor Pelatih";
+
+            // Set ke Elemen Laporan
+            document.getElementById('lap-nama').innerText = nama;
+            document.getElementById('lap-tingkatan').innerText = tingkatan;
+            document.getElementById('lap-gender').innerText = gender;
+            document.getElementById('lap-penguji').innerText = penguji;
+
+            // 1. HITUNG SKOR IMK (RIASEK) - Max 32 setiap satu
+            const riasekScores = { R: 0, I: 0, A: 0, S: 0, E: 0, K: 0 };
+            const allIMKList = [];
+            for (const key in imkData) {
+                allIMKList.push(...imkData[key].items);
+            }
+            allIMKList.forEach(item => {
+                if (userAnswersIMK[item.id] === 'YA') {
+                    riasekScores[item.cat]++;
+                }
+            });
+
+            // Cari 3 Dominan Teratas untuk Kod Tiga Mata Holland
+            const sortedRiasek = Object.entries(riasekScores).sort((a, b) => b[1] - a[1]);
+            const topThreeCode = sortedRiasek.slice(0, 3).map(item => item[0]).join('');
+
+            // Tulis Kod Holland di UI
+            document.getElementById('lap-kod-holland').innerText = topThreeCode;
+
+            // Generate Baris Jadual IMK
+            const tableIMKBody = document.getElementById('table-imk-rows');
+            tableIMKBody.innerHTML = "";
+            sortedRiasek.forEach(([key, val], idx) => {
+                const namaKonstruk = {
+                    R: "Realistik (R)", I: "Investigatif (I)", A: "Artistik (A)",
+                    S: "Sosial (S)", E: "Enterprising (E)", K: "Konvensional (K)"
+                }[key];
+                
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50";
+                tr.innerHTML = `
+                    <td class="py-3 font-semibold text-slate-800 text-xs sm:text-sm">${namaKonstruk}</td>
+                    <td class="py-3 text-center text-slate-600 text-xs sm:text-sm">${val}</td>
+                    <td class="py-3 text-center font-bold text-blue-600 text-xs sm:text-sm">${idx + 1}</td>
+                `;
+                tableIMKBody.appendChild(tr);
+            });
+
+            // 2. HITUNG SKOR IPS (15 Tret + 1 TPU) - Max 10 setiap satu
+            const ipsScores = {
+                AGR: 0, ANA: 0, AUT: 0, BSD: 0, EKS: 0, ITL: 0, INT: 0,
+                KPL: 0, THN: 0, KRD: 0, MGL: 0, TLG: 0, SOK: 0, STR: 0,
+                PCP: 0, TPU: 0
+            };
+
+            ipsItems.forEach(item => {
+                if (userAnswersIPS[item.id] === 'YA') {
+                    ipsScores[item.cat]++;
+                }
+            });
+
+            // Tulis Baris Jadual IPS mengikut Peratusan
+            const tableIPSBody = document.getElementById('table-ips-rows');
+            tableIPSBody.innerHTML = "";
+            const labelsIPS = [];
+            const dataIPSPeratus = [];
+
+            const namaIPSLabel = {
+                AGR: "Agresif", ANA: "Analitikal", AUT: "Autonomi", BSD: "Bersandar",
+                EKS: "Ekstrovert", ITL: "Intelektual", INT: "Introvert", KPL: "Kepelbagaian",
+                THN: "Ketahanan", KRD: "Kritik Diri", MGL: "Mengawal (Kepimpinan)", TLG: "Menolong",
+                SOK: "Sokongan", STR: "Struktur", PCP: "Pencapaian", TPU: "Penipuan (Ketelusan)"
+            };
+
+            for (const key in ipsScores) {
+                const peratus = ipsScores[key] * 10; // Skor mentah didarab 10%
+                labelsIPS.push(namaIPSLabel[key]);
+                dataIPSPeratus.push(peratus);
+
+                let klasifikasi = "Sederhana (40%-60%)";
+                let badgeClass = "bg-amber-50 text-amber-700 border-amber-100";
+                if (peratus >= 70) {
+                    klasifikasi = "Tinggi (70%-99%)";
+                    badgeClass = "bg-emerald-50 text-emerald-700 border-emerald-100";
+                } else if (peratus <= 30) {
+                    klasifikasi = "Rendah (1%-30%)";
+                    badgeClass = "bg-slate-100 text-slate-600 border-slate-200";
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = "border-b hover:bg-slate-50 text-xs";
+                tr.innerHTML = `
+                    <td class="py-2.5 font-semibold text-slate-800 text-xs sm:text-sm">${namaIPSLabel[key]}</td>
+                    <td class="py-2.5 text-center text-slate-600 font-bold text-xs sm:text-sm">${peratus}%</td>
+                    <td class="py-2.5 text-center">
+                        <span class="px-2.5 py-0.5 rounded-full border text-xxs font-bold ${badgeClass}">${klasifikasi}</span>
+                    </td>
+                `;
+                tableIPSBody.appendChild(tr);
+            }
+
+            // RENDER CHARTS
+            renderCharts(riasekScores, labelsIPS, dataIPSPeratus);
+
+            // JANA PENULISAN INTERPRETASI DAN PENTAKSIRAN BERORIENTASIKAN TEORI & ETIKA KAUNSELING
+            janaAnalisisTeks(topThreeCode, ipsScores, nama);
+
+            // Beralih ke Laporan Dashboard
+            document.getElementById('step-demografi').className = "hidden";
+            document.getElementById('step-imk').className = "hidden";
+            document.getElementById('step-ips').className = "hidden";
+            document.getElementById('step-laporan').className = "block space-y-8";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Clear draft setelah hantar berjaya
+            localStorage.clear();
+            showToast("Laporan Berjaya Dijana!", "success");
+        }
+
+        function renderCharts(riasekScores, labelsIPS, dataIPSPeratus) {
+            if (chartIMKInstance) chartIMKInstance.destroy();
+            if (chartIPSInstance) chartIPSInstance.destroy();
+
+            // Chart IMK
+            const ctxIMK = document.getElementById('chart-imk').getContext('2d');
+            chartIMKInstance = new Chart(ctxIMK, {
+                type: 'bar',
+                data: {
+                    labels: ['Realistik (R)', 'Investigatif (I)', 'Artistik (A)', 'Sosial (S)', 'Enterprising (E)', 'Konvensional (K)'],
+                    datasets: [{
+                        label: 'Skor Mentah (Maksimum 32)',
+                        data: [riasekScores.R, riasekScores.I, riasekScores.A, riasekScores.S, riasekScores.E, riasekScores.K],
+                        backgroundColor: [
+                            'rgba(148, 163, 184, 0.7)',
+                            'rgba(16, 185, 129, 0.7)',
+                            'rgba(236, 72, 153, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(99, 102, 241, 0.7)'
+                        ],
+                        borderColor: [
+                            '#64748b', '#10b981', '#ec4899', '#3b82f6', '#f59e0b', '#6366f1'
+                        ],
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 32 } }
+                }
+            });
+
+            // Chart IPS
+            const ctxIPS = document.getElementById('chart-ips').getContext('2d');
+            chartIPSInstance = new Chart(ctxIPS, {
+                type: 'radar',
+                data: {
+                    labels: labelsIPS,
+                    datasets: [{
+                        label: 'Skor Peratusan (%)',
+                        data: dataIPSPeratus,
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: '#6366f1',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#4f46e5'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: { r: { angleLines: { display: true }, suggestedMin: 0, suggestedMax: 100 } }
+                }
+            });
+        }
+
+        function janaAnalisisTeks(code, ips, nama) {
+            const container = document.getElementById('analisis-teks');
+            
+            const tpu = ips.TPU * 10;
+            const krd = ips.KRD * 10;
+            const ana = ips.ANA * 10;
+            const krt = ips.KRT * 10;
+            const itl = ips.ITL * 10;
+
+            let ketelusanKomen = `Skor Penipuan (TPU) responden adalah sebanyak ${tpu}%. Berdasarkan Manual IPS, skor TPU di bawah 50% menunjukkan responden memberikan maklum balas secara **telus, jujur, dan boleh dipercayai** ketika menjawab inventori ini. Dengan demikian, interpretasi personaliti ini dianggap **sah dan representatif**.`;
+            if (tpu >= 50) {
+                ketelusanKomen = `⚠️ **Amaran Kebolehpercayaan:** Skor Penipuan (TPU) dikesan tinggi iaitu sebanyak ${tpu}%. Ini menggambarkan terdapat kecenderungan responden untuk berpura-pura atau menjawab demi menampilkan 'social desirability' (keinginan sosial agar kelihatan baik). Profil ini dianggap **kurang sah** dan perlu diteroka semula secara bersemuka.`;
+            }
+
+            let kritikKomen = `Skor Kritik Diri (KRD) berada pada tahap ${krd}%. Ini menunjukkan responden mempunyai keseimbangan emosi yang stabil dan kebolehan muhasabah diri yang murni tanpa konflik emosi yang berat.`;
+            if (krd >= 70) {
+                kritikKomen = `⚠️ **Ulasan Klinikal / Rujukan:** Skor Kritik Diri (KRD) berada pada tahap tinggi iaitu ${krd}%. Berdasarkan standard KPM, individu dengan skor KRD melangkaui sempadan standard ditafsirkan mengalami krisis kebimbangan, rasa bersalah, bimbang melampau, dan rendah diri yang kronik. **Penyelidik amat menyarankan responden ini dirujuk segera** kepada sesi Kaunseling Individu (Pendekatan Pemulihan / Krisis) untuk menguruskan kestabilan emosinya menjelang peperiksaan Peperiksaan Peperiksaan Percubaan / Akhir.`;
+            }
+
+            // Analisis Selari (Kongruen)
+            let analisisKongruen = "";
+            if (code.includes("I") && ana >= 70) {
+                analisisKongruen += `<li><b>Investigatif (I) & Tret Analitikal (${ana}%):</b> Terdapat keselarasan (kongruen) yang amat ketara. Minat dominan pertama responden dalam bidang saintifik dan penyelidikan (Investigatif) disokong padu oleh tret personalitinya yang suka membuat analisis mendalam serta berfikir secara kritis terhadap fakta dan bukti nyata.</li>`;
+            }
+            if (code.includes("A") && krt >= 70) {
+                analisisKongruen += `<li><b>Artistik (A) & Tret Kreatif (${krt}%):</b> Minat responden terhadap aktiviti yang tidak berstruktur, bebas, dan inovatif (Artistik) disokong secara langsung oleh tret Kreatifnya yang tinggi, menggambarkan keupayaan menjana idea original dan tidak menyukai rutin rigid.</li>`;
+            }
+
+            container.innerHTML = `
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-slate-950 text-base mb-2">1. Validiti Data & Integriti Pentaksiran (Aspek Etika & Kebolehpercayaan)</h4>
+                        <p class="text-slate-700 leading-relaxed">${ketelusanKomen}</p>
+                        <p class="text-slate-700 leading-relaxed mt-2">${kritikKomen}</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-slate-950 text-base mb-2">2. Analisis Silang Konstruk (Integrasi Teori Holland & Teori Trait & Faktor)</h4>
+                        <p class="text-slate-700 leading-relaxed">
+                            Berdasarkan profil gabungan, responden menunjukkan kecenderungan minat <b>${code}</b>. Melalui perbandingan silang, terdapat darjah keakuran personaliti yang kukuh:
+                        </p>
+                        <ul class="list-disc pl-5 mt-2 space-y-2 text-slate-700 leading-relaxed">
+                            ${analisisKongruen || "<li>Dapatan silang menunjukkan kestabilan minat dan ciri personaliti responden berada pada fasa penyesuaian sederhana. Penerokaan lanjut menerusi sesi bimbingan kerjaya adalah disarankan.</li>"}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-bold text-slate-950 text-base mb-2">3. Implikasi & Cadangan Intervensi Kaunseling Sekolah</h4>
+                        <p class="text-slate-700 leading-relaxed">
+                            Berdasarkan gabungan kod Holland <b>${code}</b> dan tret personaliti dominan (Analitikal & Kreatif), responden mempunyai profil yang amat sesuai dikembangkan ke arah bidang akademik sains yang berunsurkan inovasi tinggi (contoh: Ahli Kimia R&D, Penyelidik Bioperubatan, atau Pereka Sistem Teknologi). 
+                        </p>
+                        <p class="text-slate-700 leading-relaxed mt-2">
+                            <b>Cadangan Tindakan:</b> Guru Bimbingan dan Kaunseling disarankan merancang Program Kaunseling Berfokus (Akademik/Kerjaya) menggunakan pendekatan teori Trait & Faktor. Responden wajar dilibatkan dalam modul penjelajahan kerjaya (*Career Exploration*) untuk memantapkan kestabilan matlamat hidupnya.
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function eksportExcel() {
+            const nama = document.getElementById('lap-nama').innerText;
+            const tingkatan = document.getElementById('lap-tingkatan').innerText;
+            const gender = document.getElementById('lap-gender').innerText;
+            const penguji = document.getElementById('lap-penguji').innerText;
+            const kodHolland = document.getElementById('lap-kod-holland').innerText;
+
+            // Header demografi & metadata
+            let csvContent = "\uFEFF"; // BOM untuk keserasian Microsoft Excel (paparan aksen/bahasa Melayu)
+            csvContent += "=== LAPORAN DATA RESPONDEN PSIKOMETRIK PBKK2022 ===\n\n";
+            csvContent += "PROFIL DEMOGRAFI RESPONDEN\n";
+            csvContent += `Nama Responden (Samaran),${nama}\n`;
+            csvContent += `Tingkatan / Aliran,${tingkatan}\n`;
+            csvContent += `Jantina,${gender}\n`;
+            csvContent += `Nama Pentadbir Ujian,${penguji}\n`;
+            csvContent += `Kod Tiga Mata Holland,${kodHolland}\n\n`;
+
+            // Data IMK Holland
+            csvContent += "KEPUTUSAN SKOR MINAT KERJAYA HOLLAND (SDS)\n";
+            csvContent += "Konstruk Holland,Skor Mentah (Max 32)\n";
+            const riasek = { R: 0, I: 0, A: 0, S: 0, E: 0, K: 0 };
+            const allIMKList = [];
+            for (const key in imkData) {
+                allIMKList.push(...imkData[key].items);
+            }
+            allIMKList.forEach(item => {
+                if (userAnswersIMK[item.id] === 'YA') riasek[item.cat]++;
+            });
+            Object.entries(riasek).forEach(([key, val]) => {
+                csvContent += `${key},${val}\n`;
+            });
+            csvContent += "\n";
+
+            // Data IPS Personaliti
+            csvContent += "KEPUTUSAN SKOR TRET PERSONALITI SIDEK (IPS)\n";
+            csvContent += "Tret Personaliti,Skor Mentah,Peratusan (%)\n";
+            const ips = { AGR: 0, ANA: 0, AUT: 0, BSD: 0, EKS: 0, ITL: 0, INT: 0, KPL: 0, THN: 0, KRD: 0, MGL: 0, TLG: 0, SOK: 0, STR: 0, PCP: 0, TPU: 0 };
+            ipsItems.forEach(item => {
+                if (userAnswersIPS[item.id] === 'YA') ips[item.cat]++;
+            });
+            Object.entries(ips).forEach(([key, val]) => {
+                csvContent += `${key},${val},${val * 10}%\n`;
+            });
+
+            // Raw data details
+            csvContent += "\nJAWAPAN KESELURUHAN ITEM RESPONDEN\n";
+            csvContent += "Item ID,Instrumen,Pernyataan,Jawapan Responden\n";
+            
+            // Raw IPS
+            ipsItems.forEach(item => {
+                const ans = userAnswersIPS[item.id] || "TIADA JAWAPAN";
+                csvContent += `${item.id},IPS,"${item.text}",${ans}\n`;
+            });
+
+            // Raw SDS
+            allIMKList.forEach(item => {
+                const ans = userAnswersIMK[item.id] || "TIADA JAWAPAN";
+                csvContent += `${item.id},IMK,"${item.text}",${ans}\n`;
+            });
+
+            // Trigger muat turun fail .csv untuk Excel
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            const url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", `Data_Psikometrik_${nama.replace(/\s+/g, '_')}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function resetAplikasi() {
+            showModal(
+                "Mengesahkan Padam Data",
+                "Adakah anda pasti mahu memadam semua draf, menetapkan semula aplikasi ini dan memulakan semula sesi ujian?",
+                "Batal",
+                "Padam Semua",
+                () => { hideModal(); },
+                () => {
+                    localStorage.clear();
+                    location.reload();
+                }
+            );
+        }
+
+        // AUTO START ONLOAD WITH DRAFT DETECTION
+        window.onload = function () {
+            renderIMKPage();
+            renderIPSPage();
+            checkSavedDraft();
+        }
+    </script>
+</body>
+</html>
